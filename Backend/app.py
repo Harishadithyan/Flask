@@ -42,6 +42,25 @@ def Register():
         return jsonify({"error": str(e)})
 
 
+@app.route('/login', methods=['POST'])
+def login():
+    if request.method == 'POST':
+        name = request.json.get('Name')
+        password = request.json.get('Password')
+
+        cursor = sql.connection.cursor()
+        cursor.execute(
+            "SELECT * FROM Login WHERE Name = %s AND Password = %s",
+            (name, password)
+        )
+        user = cursor.fetchone()
+        if user:
+            return {"message": "Login successful"}, 200
+        else:
+            return {"message": "Invalid credentials"}, 401
+
+
+
 @app.route('/data', methods=['GET', 'POST'])
 def data():
     if request.method == "POST":
